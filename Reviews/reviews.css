@@ -1,0 +1,614 @@
+/* Base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f8f9fa;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Header styles */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 80px;
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.logo-img {
+  height: 40px;
+}
+
+.header-icons {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+#searchBar {
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  width: 200px;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+  display: none; /* Hidden by default */
+}
+
+.search-wrapper.active #searchBar {
+  display: block;
+}
+
+.search-wrapper.active #searchIcon {
+  display: none;
+}
+
+#searchBar:focus {
+  outline: none;
+  border-color: #002395;
+  width: 250px;
+}
+
+.icon {
+  cursor: pointer;
+  color: #555;
+  transition: color 0.3s;
+}
+
+.icon:hover {
+  color: #002395;
+}
+
+#userLoginContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 8px 15px;
+  border-radius: 30px;
+  transition: background-color 0.3s;
+}
+
+#userLoginContainer:hover {
+  background-color: #f0f0f0;
+}
+
+.login-text {
+  font-weight: 600;
+  color: #555;
+}
+
+/* ========== REVIEWS SECTION ========== */
+.reviews-section {
+  padding: 40px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-title {
+  color: #002395;
+  font-size: 2.5rem;
+  font-weight: 800;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 25px;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 10px;
+  margin-bottom: 30px;
+}
+
+.tab {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #333;
+  position: relative;
+  padding: 8px 20px;
+  border-radius: 20px;
+  transition: all 0.3s;
+}
+
+.tab.active {
+  color: #fff;
+  background-color: #002395;
+}
+
+.tab:hover:not(.active) {
+  background-color: #e9ecef;
+}
+
+/* Reviews grid - UPDATED FOR COMPATIBILITY */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+/* Music card styles - COMPATIBLE WITH MUSIC.JS */
+.music-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.music-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Square album art */
+.album-art-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f8f9fa;
+}
+
+.album-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Badge container */
+.badge-container {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.sa-badge,
+.genre-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.sa-badge {
+  background: #002395;
+  color: white;
+}
+
+.genre-badge {
+  background: #1db954;
+  color: white;
+}
+
+/* Card content */
+.info {
+  padding: 16px;
+  text-align: left;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.genre {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #002395;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.song-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #000;
+  margin: 0;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.artist {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.date {
+  font-size: 0.8rem;
+  color: #666;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Rating styles */
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.stars {
+  color: #ffc107;
+  font-size: 0.9rem;
+}
+
+.rating-value {
+  font-size: 0.8rem;
+  color: #666;
+  font-weight: 600;
+}
+
+/* Summary and author */
+.summary {
+  font-size: 0.85rem;
+  color: #444;
+  line-height: 1.4;
+  margin: 8px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 60px;
+}
+
+.author {
+  font-size: 0.8rem;
+  color: #666;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Loading and error states */
+.loading,
+.error {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 40px;
+  font-size: 1.1rem;
+}
+
+.loading {
+  color: #666;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.loading i {
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: #002395;
+}
+
+.error {
+  color: #d32f2f;
+  background: #fff5f5;
+  border-radius: 8px;
+  border: 1px solid #ffebee;
+}
+
+.error p {
+  margin-bottom: 1rem;
+}
+
+.retry-btn {
+  background: #002395;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  margin: 0.5rem;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.retry-btn:hover {
+  background: #001a75;
+}
+
+/* ========== FOOTER ========== */
+.site-footer {
+  background-color: #000;
+  color: #fff;
+  text-align: center;
+  padding: 30px 0;
+  margin-top: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-logo {
+  width: 140px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.footer-text {
+  font-size: 0.9rem;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.footer-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.footer-icon {
+  color: #fff;
+  font-size: 1.2rem;
+  transition: color 0.3s;
+}
+
+.footer-icon:hover {
+  color: #002395;
+}
+
+/* Pagination */
+.pagination {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+}
+
+.load-more-btn {
+  background: #002395;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.load-more-btn:hover {
+  background: #001a75;
+  transform: translateY(-2px);
+}
+
+.pagination-info {
+  margin-top: 15px;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+  .reviews-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+
+  .main-header,
+  .main-nav,
+  .reviews-section {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .main-header,
+  .main-nav,
+  .reviews-section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .tabs {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .main-header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 20px;
+  }
+
+  .main-nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+    text-align: center;
+  }
+
+  .info {
+    padding: 12px;
+  }
+
+  .song-title {
+    font-size: 1rem;
+  }
+
+  .artist {
+    font-size: 0.9rem;
+  }
+}
+
+/* Search functionality */
+.search-wrapper.active #searchBar {
+  display: block;
+}
+
+.search-wrapper.active #searchIcon {
+  display: none;
+}
+
+/* ===== GSAP ANIMATION STYLES ===== */
+.animated-review {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.stagger-animation {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-load-animation {
+  opacity: 0;
+}
+
+.search-animation {
+  transform-origin: right center;
+}
+
+/* Ensure smooth transitions for animated elements */
+.music-card {
+  transform-origin: center;
+  will-change: transform;
+}
+
+.reviews-grid {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.3s ease;
+}
+
+/* Enhanced hover effects for review cards */
+.music-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.music-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0, 35, 149, 0.15);
+}
+
+/* Search bar animation styles */
+.search-wrapper {
+  transition: all 0.3s ease;
+}
+
+.search-wrapper.active #searchBar {
+  display: block;
+  transform-origin: right center;
+}
+
+/* Loading animation */
+.loading {
+  animation: pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.6;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Tab animation states */
+.tab {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Rating star animation */
+.stars {
+  transition: all 0.3s ease;
+}
+
+.music-card:hover .stars {
+  transform: scale(1.1);
+  color: #ffa726;
+}
+
+/* Footer animation */
+.site-footer {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Badge animations */
+.sa-badge,
+.genre-badge {
+  transition: all 0.3s ease;
+}
+
+.music-card:hover .sa-badge {
+  transform: translateY(-2px);
+  background: #001a75;
+}
+
+.music-card:hover .genre-badge {
+  transform: translateY(-2px);
+  background: #1aa34a;
+}
+
+/* Summary text reveal effect */
+.summary {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Pagination button animation */
+.load-more-btn {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.load-more-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 35, 149, 0.3);
+}

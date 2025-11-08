@@ -1,0 +1,606 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background-color: #fff;
+  color: #000;
+  line-height: 1.6;
+}
+
+.news-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 80px;
+  background-color: #fff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.header-icons {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+#searchBar {
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  width: 200px;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+}
+
+#searchBar:focus {
+  outline: none;
+  border-color: #000;
+  width: 250px;
+}
+
+.icon {
+  cursor: pointer;
+  color: #555;
+  transition: color 0.3s;
+}
+
+.icon:hover {
+  color: #000;
+}
+
+#userLoginContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 8px 15px;
+  border-radius: 30px;
+  transition: background-color 0.3s;
+}
+
+#userLoginContainer:hover {
+  background-color: #f0f0f0;
+}
+
+.login-text {
+  font-weight: 600;
+  color: #555;
+}
+
+/* Rolling Stone Style Layout */
+.news-page {
+  padding: 40px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-title {
+  color: #ffb915;
+  font-size: 2.5rem;
+  font-weight: 800;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+/* =========================
+   TAB STYLES FIX
+========================= */
+.tabs {
+  display: flex !important;
+  gap: 25px;
+  border-bottom: 2px solid #000;
+  padding-bottom: 8px;
+  margin-bottom: 40px;
+  margin-top: 30px; /* Add this line to push tabs down */
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.tab {
+  background: none !important;
+  border: none !important;
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  color: #666 !important;
+  position: relative !important;
+  padding: 8px 20px !important;
+  border-radius: 20px !important;
+  transition: all 0.3s !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.tab.active {
+  color: #fff !important;
+  background-color: #ffb915 !important;
+}
+
+.tab.active::after {
+  content: "" !important;
+  position: absolute !important;
+  bottom: -17px !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 5px !important;
+}
+
+.tab:hover:not(.active) {
+  background-color: #f0f0f0 !important;
+  color: #000 !important;
+}
+
+/* Force visibility and add animations */
+.tabs,
+.tab {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* GSAP might be setting opacity to 0 initially, so we override */
+.tabs {
+  opacity: 1 !important;
+}
+
+.tab {
+  opacity: 1 !important;
+}
+/* Featured News Section - Rolling Stone Style */
+.featured-news {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.featured-main {
+  position: relative;
+}
+
+.featured-main img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border: 3px solid #000;
+}
+
+.featured-main-content {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  color: #000;
+  padding: 25px 40px;
+  box-sizing: border-box;
+  text-align: center;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.featured-main-content h2 {
+  font-weight: 800;
+  font-size: 32px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.featured-main-content p {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  opacity: 0.9;
+}
+
+.featured-main-content .news-source {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.featured-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.featured-side-item {
+  display: flex;
+  gap: 20px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.featured-side-item:last-child {
+  border-bottom: none;
+}
+
+.featured-side-item img {
+  width: 120px;
+  height: 100px;
+  object-fit: cover;
+  border: 2px solid #000;
+}
+
+.featured-side-content h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.featured-side-content p {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.featured-side-content .news-source {
+  font-size: 0.8rem;
+  color: #999;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* News Grid Section */
+.news-section {
+  margin-bottom: 60px;
+}
+
+.news-section h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #000;
+  padding-bottom: 10px;
+  color: #ffb915;
+}
+
+.news-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+}
+
+.news-card {
+  background: #fff;
+  border: 2px solid #000;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 10px 10px 0 #000;
+}
+
+.news-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 2px solid #000;
+}
+
+.news-card-content {
+  padding: 25px;
+}
+
+.news-card-content h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.news-card-content p {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.news-card-content a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #000;
+  padding-bottom: 2px;
+  transition: all 0.3s;
+}
+
+.news-card-content a:hover {
+  background-color: #000;
+  color: #fff;
+  padding: 5px 10px;
+}
+
+.news-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.news-source {
+  font-size: 0.8rem;
+  color: #666;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.news-date {
+  font-size: 0.8rem;
+  color: #999;
+  font-weight: 600;
+}
+
+/* Reviews Section */
+.reviews-section {
+  margin-top: 60px;
+}
+
+.reviews-section h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #000;
+  padding-bottom: 10px;
+  color: #ffb915;
+}
+
+.review-card {
+  background: #fff;
+  border: 2px solid #000;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 10px 10px 0 #000;
+}
+
+.album-cover {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-bottom: 2px solid #000;
+}
+
+.review-card-content {
+  padding: 25px;
+}
+
+.genre {
+  font-size: 0.8rem;
+  color: #000;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  display: inline-block;
+  background-color: #ff0;
+  padding: 4px 8px;
+}
+
+.review-card-content h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.artist {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.rating {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+}
+
+.star {
+  color: #000;
+  margin-right: 2px;
+  font-size: 1.1rem;
+}
+
+.review-summary {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.review-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.author {
+  font-size: 0.9rem;
+  color: #000;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.date {
+  font-size: 0.8rem;
+  color: #666;
+  font-weight: 600;
+}
+
+/* Loading and Error States */
+.loading,
+.error {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px;
+  font-size: 1.2rem;
+  background: #fff;
+  border: 2px solid #000;
+}
+
+.loading i {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #000;
+  display: block;
+}
+
+.error i {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #000;
+  display: block;
+}
+
+.error p {
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .news-header,
+  .news-page {
+    padding: 20px 40px;
+  }
+
+  .featured-news {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .featured-main img {
+    height: 400px;
+  }
+
+  .featured-main-content h2 {
+    font-size: 2rem;
+  }
+
+  .news-container {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+  }
+
+  .section-title {
+    color: #ffb915;
+    font-size: 2.5rem;
+    font-weight: 800;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .news-header,
+  .news-page {
+    padding: 15px 20px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .tabs {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    font-size: 1rem;
+    padding: 6px 0;
+  }
+
+  .featured-main img {
+    height: 300px;
+  }
+
+  .featured-main-content {
+    padding: 20px;
+  }
+
+  .featured-main-content h2 {
+    font-size: 1.5rem;
+  }
+
+  .featured-side-item {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .featured-side-item img {
+    width: 100%;
+    height: 150px;
+  }
+
+  .news-container {
+    grid-template-columns: 1fr;
+  }
+
+  #searchBar {
+    width: 150px;
+  }
+
+  #searchBar:focus {
+    width: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .news-header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .header-icons {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  .featured-main-content h2 {
+    font-size: 1.3rem;
+  }
+
+  .news-card-content,
+  .review-card-content {
+    padding: 20px;
+  }
+}

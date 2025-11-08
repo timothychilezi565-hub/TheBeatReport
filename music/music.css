@@ -1,0 +1,791 @@
+/* =========================
+   MUSIC PAGE STYLES (UPDATED FOR HTML STRUCTURE)
+========================= */
+
+/* ===== BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f8f9fa;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Header styles */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 80px;
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.logo-img {
+  height: 40px;
+}
+
+.header-icons {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+#searchBar {
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  width: 200px;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+  display: none; /* Hidden by default, shown with JS */
+}
+
+#searchBar:focus {
+  outline: none;
+  border-color: #007847;
+  width: 250px;
+}
+
+.icon {
+  cursor: pointer;
+  color: #555;
+  transition: color 0.3s;
+}
+
+.icon:hover {
+  color: #007847;
+}
+
+#userLoginContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 8px 15px;
+  border-radius: 30px;
+  transition: background-color 0.3s;
+}
+
+#userLoginContainer:hover {
+  background-color: #f0f0f0;
+}
+
+.login-text {
+  font-weight: 600;
+  color: #555;
+}
+
+/* Navigation */
+.main-nav {
+  background-color: #000;
+  padding: 0 80px;
+}
+
+.main-nav ul {
+  display: flex;
+  list-style: none;
+}
+
+.main-nav li {
+  padding: 15px 20px;
+}
+
+.main-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.main-nav a.active,
+.main-nav a:hover {
+  color: #007847;
+}
+
+.main-nav a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #007847;
+}
+
+/* ===== PAGE CONTAINER ===== */
+.music-container {
+  padding: 40px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-title {
+  color: #007847;
+  font-size: 2.5rem;
+  font-weight: 800;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+/* ===== MUSIC TABS ===== */
+.music-tabs {
+  display: flex;
+  gap: 25px;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 10px;
+  margin-bottom: 30px;
+}
+
+.music-tabs .tab {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #333;
+  position: relative;
+  padding: 8px 20px;
+  border-radius: 20px;
+  transition: all 0.3s;
+}
+
+.music-tabs .tab.active {
+  color: #fff;
+  background-color: #007847;
+}
+
+.music-tabs .tab:hover:not(.active) {
+  background-color: #f0f0f0;
+}
+
+/* ===== MUSIC GRIDS ===== */
+.music-grids {
+  width: 100%;
+}
+
+.music-grid {
+  display: none;
+}
+
+.music-grid.active {
+  display: block;
+}
+
+/* Grid containers - SMALLER CARDS */
+#spotifyContainer,
+#lastfmContainer,
+#youtubeContainer,
+#newContainer,
+#amapianoContainer,
+#hiphopContainer,
+#rnbContainer,
+#afrohouseContainer,
+#classicsContainer,
+#newsContainer,
+#videosContainer {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(250px, 1fr)
+  ); /* Smaller min-width */
+  gap: 20px; /* Smaller gap */
+  margin-top: 20px;
+}
+
+/* YouTube specific grid */
+#youtubeContainer {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(250px, 1fr)
+  ); /* Consistent sizing */
+}
+
+/* Music card styles - COMPACT */
+.music-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  max-width: 280px; /* Limit maximum width */
+}
+
+.music-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* Square album art - SMALLER */
+.album-art-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f8f9fa;
+}
+
+.album-art-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.music-card img.album-art,
+.music-card .album-art-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* YouTube thumbnails */
+.youtube-thumbnail {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #f8f9fa;
+  display: block;
+  border: 1px solid #000;
+}
+
+.youtube-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 0, 0, 0.9);
+  color: white;
+  width: 35px; /* Smaller play button */
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  transition: all 0.3s ease;
+}
+
+.youtube-thumbnail:hover .play-button {
+  background: rgba(255, 0, 0, 1);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Card content - COMPACT */
+.music-card .info {
+  padding: 12px; /* Smaller padding */
+  text-align: left;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px; /* Smaller gap */
+}
+
+/* Genre badge - smaller */
+.genre {
+  font-size: 0.7rem; /* Smaller font */
+  font-weight: 700;
+  color: #007847;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+/* Song title - smaller */
+.song-title {
+  font-size: 1rem; /* Smaller font */
+  font-weight: 700;
+  color: #000;
+  margin: 0;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Artist name - smaller */
+.artist {
+  font-size: 0.85rem; /* Smaller font */
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Date - smaller */
+.date {
+  font-size: 0.75rem; /* Smaller font */
+  color: #666;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Spotify button - COMPACT */
+.spotify-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px; /* Smaller gap */
+  background: linear-gradient(135deg, #1db954, #1ed760);
+  color: white;
+  text-decoration: none;
+  padding: 6px 16px; /* More compact */
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.75rem; /* Smaller font */
+  text-transform: none;
+  letter-spacing: 0.3px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(29, 185, 84, 0.3);
+  margin-top: 8px;
+  align-self: flex-start;
+  position: relative;
+  overflow: hidden;
+  min-width: 120px; /* Smaller minimum width */
+  height: 32px; /* Smaller height */
+  line-height: 1;
+}
+
+.spotify-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.spotify-btn:hover::before {
+  left: 100%;
+}
+
+.spotify-btn:hover {
+  background: linear-gradient(135deg, #1ed760, #1db954);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(29, 185, 84, 0.4);
+}
+
+.spotify-btn:active {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(29, 185, 84, 0.4);
+}
+
+/* YouTube button - COMPACT */
+.youtube-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px; /* Smaller gap */
+  background: linear-gradient(135deg, #ff0000, #cc0000);
+  color: white;
+  text-decoration: none;
+  padding: 6px 16px; /* More compact */
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.75rem; /* Smaller font */
+  text-transform: none;
+  letter-spacing: 0.3px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(255, 0, 0, 0.3);
+  margin-top: 8px;
+  align-self: flex-start;
+  position: relative;
+  overflow: hidden;
+  min-width: 120px; /* Smaller minimum width */
+  height: 32px; /* Smaller height */
+}
+
+.youtube-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.youtube-btn:hover::before {
+  left: 100%;
+}
+
+.youtube-btn:hover {
+  background: linear-gradient(135deg, #ff3333, #ff0000);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.4);
+}
+
+.youtube-btn:active {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(255, 0, 0, 0.4);
+}
+
+/* FontAwesome icons in buttons - smaller */
+.spotify-btn .fab,
+.youtube-btn .fab {
+  font-size: 0.8rem; /* Smaller icons */
+}
+
+/* ===== BADGE POSITIONING - COMPACT ===== */
+.badge-container {
+  position: absolute;
+  top: 6px; /* Adjusted position */
+  left: 6px;
+  display: flex;
+  gap: 3px; /* Smaller gap */
+  flex-wrap: wrap;
+}
+
+.sa-badge,
+.genre-badge {
+  padding: 3px 6px; /* Smaller padding */
+  border-radius: 3px;
+  font-size: 0.6rem; /* Smaller font */
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.sa-badge {
+  background: #007847;
+  color: white;
+}
+
+.genre-badge {
+  background: #1db954;
+  color: white;
+}
+
+/* Remove the fixed height from generic images */
+.music-card img:not(.album-art) {
+  width: 100%;
+  height: auto;
+}
+
+/* ===== STATES ===== */
+.loading,
+.error {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 20px; /* Smaller padding */
+  font-size: 1rem; /* Smaller font */
+}
+
+.loading {
+  color: #666;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.error {
+  color: #de3831;
+  background: #fff5f5;
+  border-radius: 8px;
+  border: 1px solid #ffebee;
+}
+
+.error p {
+  margin-bottom: 1rem;
+}
+
+.retry-btn,
+.cache-btn {
+  background: #007847;
+  color: white;
+  border: none;
+  padding: 8px 16px; /* Smaller buttons */
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  margin: 0.5rem;
+  transition: all 0.3s ease;
+  font-size: 0.8rem; /* Smaller font */
+}
+
+.retry-btn:hover {
+  background: #006638;
+}
+
+.cache-btn {
+  background: #666;
+}
+
+.cache-btn:hover {
+  background: #555;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  #spotifyContainer,
+  #lastfmContainer,
+  #youtubeContainer,
+  #newContainer,
+  #amapianoContainer,
+  #hiphopContainer,
+  #rnbContainer,
+  #afrohouseContainer,
+  #classicsContainer,
+  #newsContainer,
+  #videosContainer {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(220px, 1fr)
+    ); /* Even smaller on tablet */
+    gap: 15px;
+  }
+
+  #youtubeContainer {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+
+  .main-header,
+  .main-nav,
+  .music-container {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-header {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 15px 20px;
+    gap: 15px;
+  }
+
+  .main-nav,
+  .music-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .main-nav ul {
+    flex-wrap: wrap;
+  }
+
+  .main-nav li {
+    padding: 10px 15px;
+  }
+
+  .music-tabs {
+    gap: 10px;
+  }
+
+  .music-tabs .tab {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+
+  .page-title {
+    font-size: 1.8rem;
+  }
+
+  /* Even smaller cards on mobile */
+  #spotifyContainer,
+  #lastfmContainer,
+  #youtubeContainer,
+  #newContainer,
+  #amapianoContainer,
+  #hiphopContainer,
+  #rnbContainer,
+  #afrohouseContainer,
+  #classicsContainer,
+  #newsContainer,
+  #videosContainer {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  #spotifyContainer,
+  #lastfmContainer,
+  #youtubeContainer,
+  #newContainer,
+  #amapianoContainer,
+  #hiphopContainer,
+  #rnbContainer,
+  #afrohouseContainer,
+  #classicsContainer,
+  #newsContainer,
+  #videosContainer {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns on small mobile */
+    gap: 10px;
+  }
+
+  #youtubeContainer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .music-container {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .music-card .info {
+    padding: 10px;
+  }
+
+  .song-title {
+    font-size: 0.9rem;
+  }
+
+  .artist {
+    font-size: 0.8rem;
+  }
+
+  .page-title {
+    font-size: 1.6rem;
+  }
+
+  .footer-logo {
+    width: 80px;
+  }
+
+  /* Single column on very small screens */
+  #spotifyContainer,
+  #lastfmContainer,
+  #youtubeContainer,
+  #newContainer,
+  #amapianoContainer,
+  #hiphopContainer,
+  #rnbContainer,
+  #afrohouseContainer,
+  #classicsContainer,
+  #newsContainer,
+  #videosContainer {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* Search bar visible state */
+.search-wrapper.active #searchBar {
+  display: block;
+}
+
+.search-wrapper.active #searchIcon {
+  display: none;
+}
+
+/* ===== GSAP ANIMATION STYLES ===== */
+.animated-card {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.stagger-animation {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-load-animation {
+  opacity: 0;
+}
+
+.search-animation {
+  transform-origin: right center;
+}
+
+/* Ensure smooth transitions for transformed elements */
+.music-card {
+  transform-origin: center;
+  will-change: transform;
+}
+
+.music-grid {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Loading animation */
+.loading.refreshing {
+  animation: pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Enhanced hover effects for animated cards */
+.music-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.music-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Search bar animation styles */
+.search-wrapper {
+  transition: all 0.3s ease;
+}
+
+.search-wrapper.active #searchBar {
+  display: block;
+  transform-origin: right center;
+}
+
+.search-wrapper.active #searchIcon {
+  display: none;
+}
+
+/* Tab animation styles */
+.music-tabs .tab {
+  transition: all 0.3s ease;
+}
+
+/* Footer animation styles */
+.site-footer {
+  opacity: 0;
+  transform: translateY(20px);
+}
